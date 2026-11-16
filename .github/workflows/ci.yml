@@ -1,0 +1,35 @@
+name: static-child-sample
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "building the app"
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "running unit tests"
+  run-child:
+    # Reusable workflow built from 'ci/child.yml' (read at analysis).
+    needs: [test]
+    uses: ./.github/workflows/child.yml
+
+  run-async:
+    # Reusable workflow built from 'ci/async.yml' (read at analysis).
+    # MIGRATION-ACTION-REQUIRED: GitLab does not wait for the child pipeline (no strategy: depend), but a called workflow always does: jobs after this one now start when the child has finished.
+    needs: [test]
+    uses: ./.github/workflows/async.yml
+
+  deploy:
+    needs: [run-child, run-async]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "deploying after the child pipeline"

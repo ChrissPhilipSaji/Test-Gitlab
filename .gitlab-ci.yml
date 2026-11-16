@@ -1,0 +1,32 @@
+stages:
+  - build
+  - test
+  - downstream
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "building the app"
+
+test:
+  stage: test
+  script:
+    - echo "running unit tests"
+
+run-child:
+  stage: downstream
+  trigger:
+    include: ci/child.yml
+    strategy: depend
+
+run-async:
+  stage: downstream
+  needs: [test]
+  trigger:
+    include: ci/async.yml
+
+deploy:
+  stage: deploy
+  script:
+    - echo "deploying after the child pipeline"

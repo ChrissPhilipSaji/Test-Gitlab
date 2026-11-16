@@ -1,0 +1,19 @@
+stages:
+  - lint
+  - check
+
+variables:
+  LEVEL: "1"
+
+child-lint:
+  stage: lint
+  image: python:3.12-alpine
+  script:
+    - echo "child lint at level $LEVEL"
+
+child-check:
+  stage: check
+  variables:
+    MODE: strict
+  script:
+    - echo "child check in $MODE mode"

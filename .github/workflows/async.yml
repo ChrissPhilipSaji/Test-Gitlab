@@ -1,0 +1,16 @@
+name: async
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "notify"
+        run: |
+          echo "fire and forget notification"

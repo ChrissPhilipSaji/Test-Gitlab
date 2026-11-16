@@ -1,0 +1,30 @@
+name: child
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  LEVEL: "1"
+
+jobs:
+  child-lint:
+    runs-on: ubuntu-latest
+    container: "python:3.12-alpine"
+    steps:
+      - uses: actions/checkout@v4
+      - name: "child-lint"
+        run: |
+          echo "child lint at level $LEVEL"
+  child-check:
+    needs: [child-lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "child-check"
+        env:
+          MODE: "strict"
+        run: |
+          echo "child check in $MODE mode"
