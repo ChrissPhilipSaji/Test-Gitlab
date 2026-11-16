@@ -1,0 +1,4 @@
+notify:
+  stage: test
+  script:
+    - echo "fire and forget notification"
